@@ -20,10 +20,26 @@ class Ball:
 
         if self.y <= 0 or self.y + self.height >= self.screen_height:
             self.velocity_y *= -1
+            return "wall_bounce" # Return an event name
+        return None
 
+    # def check_collision(self, player, ai):
+    #     if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
+    #         self.velocity_x *= -1
     def check_collision(self, player, ai):
-        if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
+        # Player paddle collision
+        if self.rect().colliderect(player.rect()):
             self.velocity_x *= -1
+            self.x = player.x + player.width
+            return "paddle_hit" # Return an event name
+
+        # AI paddle collision
+        elif self.rect().colliderect(ai.rect()):
+            self.velocity_x *= -1
+            self.x = ai.x - self.width
+            return "paddle_hit" # Return an event name
+        
+        return None
 
     def reset(self):
         self.x = self.original_x
